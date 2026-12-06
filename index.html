@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>入眠引导 · 语音助眠练习</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="env-notice" class="env-notice" hidden></div>
+<textarea id="speaks-out" hidden></textarea>
+
+<!-- ============ 门户 ============ -->
+<main id="view-portal" class="view portal-view">
+  <header class="home-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M3 12c2.5 0 3.5-4 6-4s3.5 4 6 4 3.5-4 6-4"></path>
+          <path d="M3 17c2.5 0 3.5-4 6-4s3.5 4 6 4 3.5-4 6-4"></path>
+        </svg>
+      </span>
+      <span>入眠引导</span>
+    </div>
+    <p class="tagline">白天动一动，晚上睡得香</p>
+  </header>
+
+  <section class="module-list" aria-label="选择模块">
+    <button id="go-night" class="module-card night" type="button">
+      <span class="module-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path>
+        </svg>
+      </span>
+      <span class="module-body">
+        <span class="module-title">夜间助眠</span>
+        <span class="module-desc">语音引导的放松练习：腹式呼吸、渐进式肌肉放松、正念冥想</span>
+        <span class="module-go">进入练习 →</span>
+      </span>
+    </button>
+
+    <button id="go-motion" class="module-card motion" type="button">
+      <span class="module-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="14" r="1.6"></circle>
+          <circle cx="12" cy="9" r="1.6"></circle>
+          <circle cx="18" cy="14" r="1.6"></circle>
+          <path d="M6 15.5c.8-2 2.2-4.5 4-5 2.2-.7 3.6.8 4 .5.6-.5 1.2-2.4 4-3"></path>
+        </svg>
+      </span>
+      <span class="module-body">
+        <span class="module-title">日间运动打卡</span>
+        <span class="module-desc">每天一个固定的轻松任务：有氧 15 分钟、深蹲 15 个或晒太阳 15 分钟</span>
+        <span class="module-go">开始今日运动 →</span>
+      </span>
+    </button>
+
+    <button id="go-tips" class="module-card tips" type="button">
+      <span class="module-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3c4.4 0 7.5 3.4 7.5 7.6 0 2.5-.8 4.2-1.6 5.5-.5.8-1 1.3-1 2.2v1.2c0 .8-.7 1.5-1.5 1.5h-6.8c-.8 0-1.5-.7-1.5-1.5v-1.2c0-.9-.5-1.4-1-2.2-.8-1.3-1.6-3-1.6-5.5C4.5 6.4 7.6 3 12 3Z"></path>
+          <path d="M10 20.5h4"></path>
+        </svg>
+      </span>
+      <span class="module-body">
+        <span class="module-title">床的纪律 · 行动指南</span>
+        <span class="module-desc">刺激控制：只在有睡意时上床，睡不着就起身</span>
+        <span class="module-go">查看指南 →</span>
+      </span>
+    </button>
+
+    <button id="go-reading" class="module-card reading" type="button">
+      <span class="module-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15.5H6.5A2.5 2.5 0 0 0 4 20V4.5Z"></path>
+          <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"></path>
+        </svg>
+      </span>
+      <span class="module-body">
+        <span class="module-title">睡前阅读计时</span>
+        <span class="module-desc">读 25 分钟纸质书，远离蓝光，语音提醒剩余时间</span>
+        <span class="module-go">开始阅读 →</span>
+      </span>
+    </button>
+  </section>
+
+  <p class="home-foot">白天规律运动（睡前至少 3 小时前完成）有助于改善睡眠，仅作自我放松使用</p>
+</main>
+
+<!-- ============ 夜间助眠：选择疗法 ============ -->
+<main id="view-home" class="view">
+  <header class="home-header">
+    <div class="top-bar">
+      <button id="btn-back-portal" class="icon-btn" type="button" aria-label="返回主页">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6"></path>
+        </svg>
+      </button>
+      <span class="top-title">夜间助眠</span>
+      <span class="top-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M3 12c2.5 0 3.5-4 6-4s3.5 4 6 4 3.5-4 6-4"></path>
+          <path d="M3 17c2.5 0 3.5-4 6-4s3.5 4 6 4 3.5-4 6-4"></path>
+        </svg>
+      </span>
+      <span>入眠引导</span>
+    </div>
+    <p class="tagline">语音引导的放松练习，帮你慢慢入睡</p>
+  </header>
+
+  <section class="prep-card" aria-label="练习前准备">
+    <div class="prep-title">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 3v2"></path><path d="M12 19v2"></path>
+        <path d="M5.6 5.6l1.4 1.4"></path><path d="M17 17l1.4 1.4"></path>
+        <path d="M3 12h2"></path><path d="M19 12h2"></path>
+        <path d="M5.6 18.4L7 17"></path><path d="M17 7l1.4-1.4"></path>
+        <circle cx="12" cy="12" r="3.5"></circle>
+      </svg>
+      开始前，先把环境准备好
+    </div>
+    <ul class="prep-list">
+      <li>灯光调暗，手机调成勿扰，放到手够不到的地方</li>
+      <li>平躺在床上，用舒服的姿势，不用刻意挺直</li>
+      <li>练习中跟着语音和读秒做就好，做不标准也没关系</li>
+    </ul>
+  </section>
+
+  <section class="therapy-list" aria-label="选择练习">
+    <h2 class="list-heading">选择今晚的练习</h2>
+
+    <button class="therapy-card" data-therapy="breath" type="button">
+      <span class="card-icon breath-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M2 12c2.5 0 3.5-5 6-5s3.5 5 6 5 3.5-5 6-5"></path>
+          <path d="M2 18c2.5 0 3.5-5 6-5s3.5 5 6 5 3.5-5 6-5"></path>
+        </svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title">腹式呼吸</span>
+        <span class="card-desc">吸气 4 秒、呼气 6 秒，让呼气拉长，心率慢下来</span>
+        <span class="card-options">
+          <span class="opt-chip" data-min="5">5 分钟</span>
+          <span class="opt-chip" data-min="10">10 分钟</span>
+        </span>
+      </span>
+    </button>
+
+    <button class="therapy-card" data-therapy="relax" type="button">
+      <span class="card-icon relax-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>
+          <circle cx="8" cy="7" r="1.4" fill="currentColor" stroke="none"></circle>
+          <circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none"></circle>
+          <circle cx="10" cy="17" r="1.4" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title">渐进式肌肉放松</span>
+        <span class="card-desc">从手到头到脚，每个肌群收紧 5 秒、放松 15 秒，降低紧绷感</span>
+        <span class="card-options">
+          <span class="opt-chip" data-round="1">一遍 · 约 3 分钟</span>
+          <span class="opt-chip" data-round="2">两遍 · 约 6 分钟</span>
+        </span>
+      </span>
+    </button>
+
+    <button class="therapy-card" data-therapy="meditate" type="button">
+      <span class="card-icon meditate-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 3c1.2 2.4 1.2 4.4 0 6-.9 1.2-2.4 1.6-4.2 1.4-.4-1.8.1-3.5 1.4-4.9C10.6 4.1 11.3 3.4 12 3Z"></path>
+          <path d="M12 3c-1.2 2.4-1.2 4.4 0 6 .9 1.2 2.4 1.6 4.2 1.4.4-1.8-.1-3.5-1.4-4.9C13.4 4.1 12.7 3.4 12 3Z"></path>
+          <path d="M4 13c3 .6 5 1.4 6 2.4 1.2 1.2 1.8 2.7 1.8 4.6H9"></path>
+          <path d="M20 13c-3 .6-5 1.4-6 2.4-1.2 1.2-1.8 2.7-1.8 4.6H9"></path>
+          <path d="M7 20h4"></path>
+        </svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title">正念冥想 · 身体扫描</span>
+        <span class="card-desc">跟着语音做专注呼吸与身体扫描，思绪乱飞时想象平静画面</span>
+        <span class="card-options">
+          <span class="opt-chip" data-min="10">10 分钟</span>
+          <span class="opt-chip" data-min="15">15 分钟</span>
+          <span class="opt-chip" data-min="20">20 分钟</span>
+        </span>
+      </span>
+    </button>
+  </section>
+
+  <p class="home-foot">练习内容依据《中国成人失眠诊断与治疗指南（2023版）》与睡眠放松疗法编写，仅作自我放松使用</p>
+</main>
+
+<!-- ============ 引导练习视图 ============ -->
+<main id="view-session" class="view session-view" hidden>
+  <div class="session-top">
+    <button id="btn-close" class="icon-btn" type="button" aria-label="结束练习并返回首页">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12"></path><path d="M18 6L6 18"></path>
+      </svg>
+    </button>
+    <div class="session-title-wrap">
+      <span id="session-therapy-name" class="session-therapy-name">腹式呼吸</span>
+      <span id="session-sub" class="session-sub">准备开始</span>
+    </div>
+    <button id="btn-mute" class="icon-btn" type="button" aria-pressed="false" aria-label="关闭语音播报" title="语音开/关">
+      <svg class="voice-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5Z"></path>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+      </svg>
+      <svg class="voice-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" hidden>
+        <path d="M11 5L6 9H3v6h3l5 4V5Z"></path>
+        <path d="M16 9l6 6"></path><path d="M22 9l-6 6"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="progress-track" aria-hidden="true">
+    <div id="progress-bar" class="progress-bar"></div>
+  </div>
+
+  <div class="stage">
+    <div class="breath-ring" aria-hidden="true">
+      <span class="ring-inner"></span>
+      <span class="ring-outer"></span>
+      <span class="ring-core"></span>
+    </div>
+    <div class="stage-copy">
+      <div id="stage-label" class="stage-label">准备</div>
+      <div id="stage-count" class="stage-count">0</div>
+      <div class="stage-count-unit">秒</div>
+      <p id="stage-text" class="stage-text">调整好姿势，即将开始</p>
+    </div>
+  </div>
+
+  <div class="session-controls">
+    <button id="btn-noise" class="control-btn secondary noise-btn" type="button" aria-pressed="true" aria-label="白噪音开/关">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 12h2"></path><path d="M7 7v10"></path><path d="M11 4v16"></path><path d="M15 7v10"></path><path d="M19 12h2"></path>
+      </svg>
+      <span>白噪音</span>
+    </button>
+    <button id="btn-voice" class="control-btn secondary voice-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="选择语音音色">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5Z"></path>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+      </svg>
+      <span id="voice-current-name">音色</span>
+    </button>
+    <button id="btn-pause" class="control-btn secondary" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"></path>
+      </svg>
+      <span id="pause-label">暂停</span>
+    </button>
+    <button id="btn-end" class="control-btn danger" type="button">结束练习</button>
+  </div>
+
+  <div id="voice-panel" class="voice-panel" role="dialog" aria-label="选择语音音色" hidden>
+    <div class="voice-panel-head">
+      <div>
+        <div class="voice-panel-title">选择语音音色</div>
+        <p class="voice-panel-note">已自动优选系统中最自然的女声音色，也可手动挑选。点击音色可试听。</p>
+      </div>
+      <button id="voice-panel-close" class="icon-btn" type="button" aria-label="关闭音色面板">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12"></path><path d="M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul id="voice-list" class="voice-list"></ul>
+    <p class="voice-panel-tip">豆包 App 的拟人女声为平台专属音色，网页端无法调用；这里提供你系统里全部可用的中文语音。</p>
+  </div>
+
+  <p id="voice-hint" class="voice-hint" hidden>未检测到 Xiaoxiao / Xiaoyi / Yunxia / Yunyang，正在用系统中文语音朗读；要切换这四个音色，请用 Microsoft Edge 打开并保持联网</p>
+</main>
+
+<!-- ============ 完成视图 ============ -->
+<main id="view-done" class="view done-view" hidden>
+  <div class="done-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+    </svg>
+  </div>
+  <h1 class="done-title">练习完成</h1>
+  <p class="done-desc" id="done-desc">带着这份放松，慢慢入睡吧。晚安。</p>
+  <button id="btn-home" class="control-btn primary" type="button">回到首页</button>
+</main>
+
+<!-- ============ 日间运动：今日任务 ============ -->
+<main id="view-motion-home" class="view motion-view" hidden>
+  <header class="home-header">
+    <div class="top-bar">
+      <button id="motion-back-home" class="icon-btn" type="button" aria-label="返回主页">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6"></path>
+        </svg>
+      </button>
+      <span class="top-title">日间运动打卡</span>
+      <span class="top-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="brand motion-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="14" r="1.6"></circle>
+          <circle cx="12" cy="9" r="1.6"></circle>
+          <circle cx="18" cy="14" r="1.6"></circle>
+          <path d="M6 15.5c.8-2 2.2-4.5 4-5 2.2-.7 3.6.8 4 .5.6-.5 1.2-2.4 4-3"></path>
+        </svg>
+      </span>
+      <span>每日运动任务</span>
+    </div>
+    <p class="tagline">每天只挑一个轻松的任务，别贪多，动起来就好</p>
+  </header>
+
+  <section class="motion-task" aria-label="今日运动任务">
+    <div class="task-top">
+      <span id="motion-date" class="motion-date"></span>
+      <span id="motion-status" class="motion-status">今日未打卡</span>
+    </div>
+    <div id="motion-type" class="task-type">有氧运动</div>
+    <div id="motion-name" class="task-name">快走</div>
+    <div class="task-meta">
+      <span id="motion-duration" class="task-duration">15 分钟</span>
+    </div>
+    <p class="task-note">量是固定的：有氧 15 分钟、深蹲 15 个、晒太阳 15 分钟。每天抽到哪一项就做哪一项，不随天数增加难度。</p>
+  </section>
+
+  <div class="motion-actions">
+    <button id="btn-motion-start" class="control-btn motion-primary" type="button">开始今日运动</button>
+  </div>
+</main>
+
+<!-- ============ 日间运动：运动执行 ============ -->
+<main id="view-motion-session" class="view motion-view session-view" hidden>
+  <div class="session-top">
+    <button id="motion-session-back" class="icon-btn" type="button" aria-label="结束运动并返回">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12"></path><path d="M18 6L6 18"></path>
+      </svg>
+    </button>
+    <div class="session-title-wrap">
+      <span id="ms-name" class="session-therapy-name">快走</span>
+      <span id="ms-sub" class="session-sub">准备开始</span>
+    </div>
+  </div>
+
+  <div class="ms-timer">
+    <div id="ms-count" class="ms-count">00:00</div>
+    <div id="ms-phase" class="ms-phase">热身</div>
+  </div>
+
+  <div class="ms-guide">
+    <p id="ms-guide-text" class="ms-guide-text">即将开始，跟着语音的引导慢慢来。</p>
+  </div>
+
+  <div class="session-controls">
+    <button id="ms-pause" class="control-btn secondary" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"></path>
+      </svg>
+      <span id="ms-pause-label">暂停</span>
+    </button>
+    <button id="ms-finish" class="control-btn danger" type="button">完成运动</button>
+  </div>
+</main>
+
+<!-- ============ 日间运动：完成提交 ============ -->
+<main id="view-motion-done" class="view motion-view done-view" hidden>
+  <button id="md-back" class="icon-btn done-back" type="button" aria-label="退出，返回运动主页">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 6l-6 6 6 6"></path>
+    </svg>
+  </button>
+  <div class="done-mark motion-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+    </svg>
+  </div>
+  <h1 class="done-title">运动完成</h1>
+  <p class="done-desc" id="md-summary">快走 · 5 分钟</p>
+
+  <label class="check-line">
+    <input id="md-check" type="checkbox">
+    <span>我已认真完成今日运动</span>
+  </label>
+
+  <button id="btn-motion-submit" class="control-btn motion-primary" type="button">提交打卡</button>
+  <p class="md-note" id="md-note">提交后只记下“今天已完成”，不保存累计天数，删掉数据或换设备都不受影响。</p>
+</main>
+
+<!-- ============ 床的纪律 · 行动指南 ============ -->
+<main id="view-tips" class="view tips-view" hidden>
+  <header class="home-header">
+    <div class="top-bar">
+      <button id="tips-back" class="icon-btn" type="button" aria-label="返回主页">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6"></path>
+        </svg>
+      </button>
+      <span class="top-title">床的纪律</span>
+      <span class="top-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="brand tips-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5C4 5 4.5 4.5 5 4.5c.6 0 1 .5 1 1v3h12V6c0-.6.4-1 1-1s1 .4 1 1v10c0 .8-.7 1.5-1.5 1.5h-15C2.7 17.5 2 16.8 2 16v-9c0-.6.4-1 1-1s1 .4 1 1v-1.5Z"></path>
+          <path d="M2.5 16.5c.8 1.2 2 2 4 2s3.2-.8 4-2"></path>
+        </svg>
+      </span>
+      <span>床的纪律 · 行动指南</span>
+    </div>
+    <p class="tagline">刺激控制（指南强推荐）· 遵守十条"床的纪律"</p>
+  </header>
+
+  <section class="tips-intro">
+    <p>上床后，请把下面十条"床的纪律"当成你的行动指南。这些方法单独用或组合用都有效，一般需要坚持 2~4 周才开始明显见效，属于"越练越灵"的长期策略，而不是吃一片就好的短期药。</p>
+  </section>
+
+  <section class="tips-list" aria-label="床的纪律">
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">1</span>
+      <p>睡前4小时不要吃东西。</p>
+    </div>
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">2</span>
+      <p>睡前保持卧室温度18-22度最合适。</p>
+    </div>
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">3</span>
+      <p>睡前远离尼古丁和酒精，尼古丁是兴奋剂。</p>
+    </div>
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">4</span>
+      <p>睡前1-2小时可以洗热水澡，或温水泡脚15分钟。</p>
+    </div>
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">5</span>
+      <p>床只用来睡觉，不玩手机、不看电视、不想白天的事。</p>
+    </div>
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">6</span>
+      <p>每天固定起床时间，午睡不超过30分钟；睡不着时不看时钟。</p>
+    </div>
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">7</span>
+      <p>夜晚调暗灯光，睡醒让阳光照进来，消除睡意，晚上入睡更快。</p>
+    </div>
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">8</span>
+      <p>睡前远离蓝光，适当的读纸质书，释放褪黑素，"告诉大脑该睡觉了"。</p>
+    </div>
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">9</span>
+      <p>不要焦虑于能否尽快睡着，这样只会适得其反。试着享受睡觉的这个过程，反而入睡更快。</p>
+    </div>
+    <div class="tips-card">
+      <span class="tips-num" aria-hidden="true">10</span>
+      <p>只在有睡意才上床；躺下约 20 分钟睡不着，就起床离开卧室做点安静的事，困了再回床，宁可重复几次也别赖在床上熬。</p>
+    </div>
+  </section>
+
+  <section class="tips-note" aria-label="温馨提示">
+    <h2>温馨提示</h2>
+    <p>睡前避免剧烈运动、咖啡因和浓茶；保持卧室安静、黑暗、凉爽。若失眠持续、严重影响生活，建议到正规医院睡眠专科就诊。</p>
+  </section>
+</main>
+
+<!-- ============ 睡前阅读计时 ============ -->
+<main id="view-reading" class="view reading-view" hidden>
+  <header class="home-header">
+    <div class="top-bar">
+      <button id="reading-back" class="icon-btn" type="button" aria-label="返回主页">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6"></path>
+        </svg>
+      </button>
+      <span class="top-title">睡前阅读</span>
+      <span class="top-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="brand reading-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15.5H6.5A2.5 2.5 0 0 0 4 20V4.5Z"></path>
+          <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"></path>
+        </svg>
+      </span>
+      <span>睡前阅读计时</span>
+    </div>
+    <p class="tagline">放下屏幕，选一段时长读纸质书，告诉大脑：该睡觉了</p>
+  </header>
+
+  <div class="rd-durations" id="rd-durations" role="group" aria-label="选择阅读时长">
+    <button type="button" class="rd-dur" data-min="5">5<span>分钟</span></button>
+    <button type="button" class="rd-dur" data-min="10">10<span>分钟</span></button>
+    <button type="button" class="rd-dur" data-min="15">15<span>分钟</span></button>
+    <button type="button" class="rd-dur" data-min="20">20<span>分钟</span></button>
+    <button type="button" class="rd-dur active" data-min="25">25<span>分钟</span></button>
+  </div>
+
+  <div class="rd-ring-wrap">
+    <svg class="rd-ring" viewBox="0 0 260 260" aria-hidden="true">
+      <circle class="rd-track" cx="130" cy="130" r="112"></circle>
+      <circle class="rd-progress" id="rd-ring" cx="130" cy="130" r="112"></circle>
+    </svg>
+    <div class="rd-center">
+      <div id="rd-count" class="rd-count">25:00</div>
+      <div id="rd-phase" class="rd-phase">准备开始</div>
+    </div>
+  </div>
+
+  <div class="rd-guide">
+    <p id="rd-guide-text">安静的坐下来，翻开纸质书，享受这一刻。</p>
+  </div>
+
+  <div class="session-controls">
+    <button id="rd-start" class="control-btn reading-primary" type="button">开始阅读</button>
+    <button id="rd-pause" class="control-btn secondary" type="button" disabled hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"></path>
+      </svg>
+      <span id="rd-pause-label">暂停</span>
+    </button>
+    <button id="rd-finish" class="control-btn danger" type="button" disabled hidden>结束</button>
+  </div>
+
+  <p class="rd-hint">每 5 分钟语音提醒一次剩余时间 · 建议调暗灯光、远离手机</p>
+</main>
+
+<script src="audio_map.js"></script>
+<script src="app.v3.js"></script>
+</body>
+</html>
