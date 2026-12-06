@@ -5,11 +5,11 @@ description: 复刻「入眠引导」语音助眠网站。用户要求做一个�
 
 # 入眠引导 · 助眠网站生成技能
 
-用本技能可以在任意电脑上复刻一个和 `u3478569291/ruige-sleep-guide` **一模一样的助眠网站**：纯前端静态页，双击 `index.html` 就能用，不需要后端、不需要账号、不上传数据。
+用本技能可以在任意电脑上复刻一个和 `u3478569291/Ruige` **一模一样的助眠网站**：纯前端静态页，双击 `index.html` 就能用，不需要后端、不需要账号、不上传数据。
 
 参考实现（视觉与文案的最终标准）：
-- 在线版：https://u3478569291.github.io/ruige-sleep-guide/
-- 仓库：https://github.com/u3478569291/ruige-sleep-guide
+- 在线版：https://u3478569291.github.io/Ruige/
+- 仓库：https://github.com/u3478569291/Ruige
 
 ## 什么时候用
 
@@ -22,7 +22,7 @@ description: 复刻「入眠引导」语音助眠网站。用户要求做一个�
 
 1. **取模板**（优先复制，不要从零写）
    ```bash
-   git clone https://github.com/u3478569291/ruige-sleep-guide.git
+   git clone https://github.com/u3478569291/Ruige.git
    ```
    克隆失败时，逐个下载这些文件：`index.html`、`styles.css`、`app.v3.js`、`audio_map.js`、`assets/` 整个目录。
 
