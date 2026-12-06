@@ -1,10 +1,10 @@
 # 入眠引导 · AI 语音助眠网站
 
-**在线直接用，不用注册、不用下载：** https://ruigedev.github.io/sleep-guide/
+**在线直接用，不用注册、不用下载：** https://ruigehhh.github.io/sleep-guide/
 
 打开就能跟着语音做放松练习，所有数据留在你自己的浏览器里，不联网、不上传。
 
-**也可以当 Skill 装**：仓库根目录带 `SKILL.md`，在支持技能的工作助手里说「安装 GitHub 上的 ruigedev/sleep-guide 这个 skill」即可；装完让它「照这个 skill 做一个一模一样的网站」，它会直接复刻。
+**也可以当 Skill 装**：仓库根目录带 `SKILL.md`，在支持技能的工作助手里说「安装 GitHub 上的 ruigehhh/sleep-guide 这个 skill」即可；装完让它「照这个 skill 做一个一模一样的网站」，它会直接复刻。
 
 ![夜间助眠引导](assets/inner-night.jpg)
 ![日间运动打卡](assets/inner-motion.jpg)
@@ -22,7 +22,7 @@
 ## 本地运行
 
 ```bash
-git clone https://github.com/ruigedev/sleep-guide.git
+git clone https://github.com/ruigehhh/sleep-guide.git
 cd sleep-guide
 # 直接双击 index.html，或起一个静态服务
 python -m http.server 8000
